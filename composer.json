@@ -1,0 +1,15 @@
+{
+    "name": "creativestyle/magesuite-csp",
+    "description": "Dynamically add CDN url to csp policies.",
+    "type": "magento2-module",
+    "license": "GPL-3.0",
+    "minimum-stability": "dev",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageSuite\\Csp\\": ""
+        }
+    }
+}
