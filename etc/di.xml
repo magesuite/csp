@@ -4,6 +4,7 @@
         <arguments>
             <argument name="collectors" xsi:type="array">
                 <item name="cdn" xsi:type="object" sortOrder="200">MageSuite\Csp\Model\Collector\Cdn\Proxy</item>
+                <item name="database" xsi:type="object" sortOrder="300">MageSuite\Csp\Model\Collector\Database\Proxy</item>
             </argument>
         </arguments>
     </type>
