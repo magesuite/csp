@@ -12,7 +12,10 @@ class Cdn implements \Magento\Csp\Api\PolicyCollectorInterface
         'img-src',
         'script-src',
         'style-src',
-        'default-src'
+        'default-src',
+        'form-action',
+        'frame-src',
+        'object-src'
     ];
 
     protected \Magento\Store\Model\StoreManagerInterface $storeManager;
