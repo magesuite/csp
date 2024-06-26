@@ -11,7 +11,8 @@ class Cdn implements \Magento\Csp\Api\PolicyCollectorInterface
         'font-src',
         'img-src',
         'script-src',
-        'style-src'
+        'style-src',
+        'default-src'
     ];
 
     protected \Magento\Store\Model\StoreManagerInterface $storeManager;
