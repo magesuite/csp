@@ -1,0 +1,16 @@
+{
+    "csp_report": {
+        "column": {
+            "report_id": true,
+            "blocked_uri": true,
+            "document_uri": true,
+            "effective_directive": true,
+            "checksum": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "CSP_REPORT_CHECKSUM": true
+        }
+    }
+}

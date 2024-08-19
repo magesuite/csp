@@ -1,15 +1,29 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MageSuite\Csp\Helper;
 
 class Configuration
 {
+    public const XML_PATH_CSP_REPORT_ENABLED = 'magesuite_csp/report/is_enabled';
+    public const XML_PATH_CSP_REPORT_DELETE_OLDER_THAN = 'magesuite_csp/report/delete_older_than';
+
     protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig;
 
     public function __construct(\Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig)
     {
         $this->scopeConfig = $scopeConfig;
+    }
+
+    public function isReportingEnabled(): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_CSP_REPORT_ENABLED);
+    }
+
+    public function getDeleteReportOlderThanDays(): int
+    {
+        return (int)$this->scopeConfig->getValue(self::XML_PATH_CSP_REPORT_DELETE_OLDER_THAN);
     }
 
     public function getPolicyDomainList(string $type): string

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add
+            id="MageSuite_Csp::report_menu"
+            title="CSP Reports"
+            module="MageSuite_Csp"
+            sortOrder="50"
+            parent="Magento_Backend::system_tools"
+            action="csp/report/index"
+            resource="MageSuite_Csp::report"/>
+    </menu>
+</config>
