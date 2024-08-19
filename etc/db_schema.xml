@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="csp_report" resource="default" engine="innodb">
+        <column xsi:type="int" name="report_id" unsigned="true" nullable="false" identity="true" comment="Report ID"/>
+        <column xsi:type="text" name="blocked_uri" nullable="false" comment="Blocked URI"/>
+        <column xsi:type="text" name="document_uri" nullable="false" comment="Document URI"/>
+        <column xsi:type="text" name="effective_directive" nullable="false" comment="Effective Directive"/>
+        <column xsi:type="char" name="checksum" length="40" nullable="false" comment="Checksum"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="report_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="CSP_REPORT_CHECKSUM">
+            <column name="checksum"/>
+        </constraint>
+    </table>
+</schema>
