@@ -8,6 +8,7 @@ class Configuration
 {
     public const XML_PATH_CSP_REPORT_ENABLED = 'magesuite_csp/report/is_enabled';
     public const XML_PATH_CSP_REPORT_DELETE_OLDER_THAN = 'magesuite_csp/report/delete_older_than';
+    public const XML_PATH_CSP_REPORT_INCLUDE_DOCUMENT_URI = 'magesuite_csp/report/include_document_uri';
 
     protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig;
 
@@ -29,5 +30,10 @@ class Configuration
     public function getPolicyDomainList(string $type): string
     {
         return (string)$this->scopeConfig->getValue('csp/domain/' . $type);
+    }
+
+    public function includeDocumentUri(): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_CSP_REPORT_INCLUDE_DOCUMENT_URI);
     }
 }

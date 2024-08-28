@@ -4,6 +4,7 @@
         <magesuite_csp>
             <report>
                 <delete_older_than>30</delete_older_than>
+                <include_document_uri>1</include_document_uri>
             </report>
         </magesuite_csp>
     </default>
