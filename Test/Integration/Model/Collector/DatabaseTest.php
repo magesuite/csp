@@ -16,4 +16,13 @@ class DatabaseTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertHeaderPcre('Content-Security-Policy-Report-Only', '/dummy.domain.com/');
         $this->assertHeaderPcre('Content-Security-Policy-Report-Only', '/dummy.domain2.com/');
     }
+
+    /**
+     * @magentoConfigFixture magesuite_csp/report/is_enabled 1
+     */
+    public function testReportToIncludesReportUri(): void
+    {
+        $this->dispatch('/');
+        $this->assertHeaderPcre('Report-To', '@csp\\\/report@');
+    }
 }
