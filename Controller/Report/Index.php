@@ -37,8 +37,10 @@ class Index implements \Magento\Framework\App\ActionInterface, \Magento\Framewor
                 512,
                 JSON_THROW_ON_ERROR
             );
+            $includeDocumentUri = $this->configuration->includeDocumentUri();
 
             foreach ($payload as $report) {
+                $report['body']['documentURL'] = $includeDocumentUri ? $report['body']['documentURL'] : "";
                 $this->payloadProcessor->process($report);
             }
 
