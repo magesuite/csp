@@ -45,7 +45,7 @@ class Report extends \Magento\Framework\Model\AbstractModel implements \MageSuit
 
     public function getChecksum(): string
     {
-        return $this->getData(self::CHECKSUM_FIELD);
+        return $this->getData(self::CHECKSUM);
     }
 
     public function setChecksum(string $checksum): self
