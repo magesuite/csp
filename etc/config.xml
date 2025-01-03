@@ -3,6 +3,7 @@
     <default>
         <magesuite_csp>
             <report>
+                <is_enabled>0</is_enabled>
                 <delete_older_than>30</delete_older_than>
                 <include_document_uri>1</include_document_uri>
             </report>
