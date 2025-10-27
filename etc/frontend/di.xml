@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Magento\Csp\Model\Mode\ConfigManager">
-        <plugin name="inject_csp_report_uri" type="MageSuite\Csp\Plugin\Csp\Model\Mode\ConfigManager\InjectCspReportUri" sortOrder="10"/>
+        <plugin name="inject_csp_report_uri" type="MageSuite\Csp\Plugin\Magento\Csp\Model\Mode\ConfigManager\InjectCspReportUri" sortOrder="10"/>
+    </type>
+
+    <type name="Magento\Framework\Session\SessionStartChecker">
+        <plugin name="csp_disable_session" type="MageSuite\Csp\Plugin\Magento\Framework\Session\SessionStartChecker\DisableSession" sortOrder="10"/>
     </type>
 </config>
