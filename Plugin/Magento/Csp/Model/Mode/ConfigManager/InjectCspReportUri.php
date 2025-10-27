@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MageSuite\Csp\Plugin\Csp\Model\Mode\ConfigManager;
+namespace MageSuite\Csp\Plugin\Magento\Csp\Model\Mode\ConfigManager;
 
 class InjectCspReportUri
 {
