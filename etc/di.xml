@@ -23,6 +23,7 @@
             <argument name="collectors" xsi:type="array">
                 <item name="cdn" xsi:type="object" sortOrder="200">MageSuite\Csp\Model\Collector\Cdn\Proxy</item>
                 <item name="database" xsi:type="object" sortOrder="300">MageSuite\Csp\Model\Collector\Database\Proxy</item>
+                <item name="hash_database" xsi:type="object" sortOrder="310">MageSuite\Csp\Model\Collector\HashDatabase\Proxy</item>
             </argument>
         </arguments>
     </type>
