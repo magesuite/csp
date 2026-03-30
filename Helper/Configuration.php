@@ -32,6 +32,11 @@ class Configuration
         return (string)$this->scopeConfig->getValue('csp/domain/' . $type);
     }
 
+    public function getPolicyHashList(string $type): string
+    {
+        return (string)$this->scopeConfig->getValue('csp/hash/' . $type);
+    }
+
     public function includeDocumentUri(): bool
     {
         return $this->scopeConfig->isSetFlag(self::XML_PATH_CSP_REPORT_INCLUDE_DOCUMENT_URI);
