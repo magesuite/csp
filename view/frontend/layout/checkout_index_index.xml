@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="head.additional">
+            <block name="csp.nonce.injector"
+                   template="MageSuite_Csp::nonce/injector.phtml"
+                   ifconfig="magesuite_csp/nonce/is_enabled"
+                   before="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Csp\ViewModel\NonceInjector</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>
