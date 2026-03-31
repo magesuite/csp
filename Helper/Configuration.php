@@ -9,6 +9,7 @@ class Configuration
     public const XML_PATH_CSP_REPORT_ENABLED = 'magesuite_csp/report/is_enabled';
     public const XML_PATH_CSP_REPORT_DELETE_OLDER_THAN = 'magesuite_csp/report/delete_older_than';
     public const XML_PATH_CSP_REPORT_INCLUDE_DOCUMENT_URI = 'magesuite_csp/report/include_document_uri';
+    public const XML_PATH_NONCE_INJECTOR_IS_ENABLED = 'magesuite_csp/nonce/is_enabled';
 
     protected \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig;
 
@@ -40,5 +41,13 @@ class Configuration
     public function includeDocumentUri(): bool
     {
         return $this->scopeConfig->isSetFlag(self::XML_PATH_CSP_REPORT_INCLUDE_DOCUMENT_URI);
+    }
+
+    public function isNonceInjectorEnabled(): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::XML_PATH_NONCE_INJECTOR_IS_ENABLED,
+            \Magento\Store\Model\ScopeInterface::SCOPE_STORE
+        );
     }
 }

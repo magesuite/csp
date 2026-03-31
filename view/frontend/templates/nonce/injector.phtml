@@ -1,0 +1,16 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \MageSuite\Csp\ViewModel\NonceInjector $viewModel
+ */
+
+$viewModel = $block->getViewModel();
+$nonce = $viewModel->getNonce();
+echo $secureRenderer->renderTag(
+    'script',
+    ['nonce' => $escaper->escapeHtmlAttr($nonce)],
+    'window.cspNonce = \'' . $escaper->escapeJs($nonce) . '\';',
+    false
+);
